@@ -2,14 +2,15 @@ import type { CapacitorConfig } from "@capacitor/cli";
 
 /**
  * Capacitor loads the live Next.js deployment in a WebView (not a static export).
- * Set CAPACITOR_SERVER_URL to your production URL (e.g. https://app.scanjob.co.uk).
+ * Override with CAPACITOR_SERVER_URL when pointing a build at another host.
+ * Leave the URL unprefixed; next-intl redirects `/` to the right locale.
  */
 const serverUrl =
-  process.env.CAPACITOR_SERVER_URL ?? "http://localhost:3000";
+  process.env.CAPACITOR_SERVER_URL ?? "https://alwaysgrowingahead.com/";
 
 const config: CapacitorConfig = {
-  appId: "uk.co.scanjob.app",
-  appName: "AGA",
+  appId: "uk.co.alwaysgrowingahead.app",
+  appName: "alwaysgrowingahead",
   webDir: "capacitor-web",
   server: {
     url: serverUrl,

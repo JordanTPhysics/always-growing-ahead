@@ -102,6 +102,9 @@ export function FavouriteButton({
       type="button"
       onClick={(event) => void toggle(event)}
       disabled={busy || favourited === null}
+      data-analytics={
+        favourited == null ? undefined : favourited ? "favourite_remove" : "favourite_add"
+      }
       aria-pressed={favourited ?? false}
       aria-label={favourited ? t("remove") : t("add")}
       title={favourited ? t("remove") : t("add")}

@@ -7,6 +7,7 @@ import {
   getUserByUsername,
 } from "@/lib/db/repositories/users";
 import { sendVerificationEmail } from "@/lib/auth/email-verification";
+import { scheduleJourneySignup } from "@/lib/analytics/journey/record-signup";
 import { jsonError } from "@/lib/api/auth";
 import { normalizeUkPostcode } from "@/lib/validation/fields";
 
@@ -84,6 +85,8 @@ export async function POST(request: Request) {
     postcode,
     preferredLocale: parsed.data.preferredLocale ?? "en",
   });
+
+  scheduleJourneySignup();
 
   try {
     await sendVerificationEmail({

@@ -107,7 +107,10 @@ export function PricingTiersGrid({ tiers }: Props) {
                     <p className="pricing-card-muted text-sm font-medium">{t("currentPlan")}</p>
                   ) : (
                     <Button asChild className={pricingButtonClassName}>
-                      <Link href={authHref("/sign-up", { next: "/pricing" })}>
+                      <Link
+                        href={authHref("/sign-up", { next: "/pricing" })}
+                        data-analytics="pricing_free_start"
+                      >
                         {t("getStarted")}
                       </Link>
                     </Button>
@@ -119,7 +122,16 @@ export function PricingTiersGrid({ tiers }: Props) {
                     </Button>
                   ) : (
                     <Button asChild variant={ctaVariant} className={pricingButtonClassName}>
-                      <Link href={`/billing?period=${billingPeriod}`}>{t("subscribe")}</Link>
+                      <Link
+                        href={`/billing?period=${billingPeriod}`}
+                        data-analytics={
+                          tier.key === "worker"
+                            ? "pricing_worker_subscribe"
+                            : "pricing_employer_subscribe"
+                        }
+                      >
+                        {t("subscribe")}
+                      </Link>
                     </Button>
                   )
                 ) : (
@@ -128,6 +140,11 @@ export function PricingTiersGrid({ tiers }: Props) {
                       href={authHref("/sign-in", {
                         next: `/billing?period=${billingPeriod}`,
                       })}
+                      data-analytics={
+                        tier.key === "worker"
+                          ? "pricing_worker_subscribe"
+                          : "pricing_employer_subscribe"
+                      }
                     >
                       {t("signInToSubscribe")}
                     </Link>

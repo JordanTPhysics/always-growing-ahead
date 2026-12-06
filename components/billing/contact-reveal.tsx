@@ -123,6 +123,9 @@ export function ContactReveal(props: Props) {
       <Button
         type="button"
         variant="secondary"
+        data-analytics={
+          props.target === "job" ? "contact_reveal_job" : "contact_reveal_worker"
+        }
         disabled={loading}
         onClick={() => void reveal()}
       >

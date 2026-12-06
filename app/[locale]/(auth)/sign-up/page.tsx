@@ -552,7 +552,7 @@ export default function SignUpPage() {
           />
         </Field>
         {error ? <p className="text-sm text-danger">{error}</p> : null}
-        <Button type="submit" className="w-full" disabled={busy}>
+        <Button type="submit" data-analytics="sign_up_submit" className="w-full" disabled={busy}>
           {pending ? tCommon("status.loading") : t("submitSignUp")}
         </Button>
         <Button

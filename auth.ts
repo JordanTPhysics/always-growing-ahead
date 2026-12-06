@@ -9,6 +9,7 @@ import {
   getUserByEmail,
   getUserById,
 } from "@/lib/db/repositories/users";
+import { scheduleJourneySignup } from "@/lib/analytics/journey/record-signup";
 
 declare module "next-auth" {
   interface Session {
@@ -112,6 +113,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           passwordHash: null,
           emailVerifiedAt: new Date(),
         });
+        scheduleJourneySignup();
       }
       return true;
     },

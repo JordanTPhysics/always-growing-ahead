@@ -1,3 +1,5 @@
+import { VisitStatsChoice } from "@/components/analytics/visit-stats";
+
 export function PrivacyContent() {
   return (
     <div className="space-y-6 text-sm leading-6 text-white/90">
@@ -44,6 +46,7 @@ export function PrivacyContent() {
         <h3 className="text-lg font-semibold text-foreground">Contact</h3>
         <p>For privacy requests, contact the AGA support team.</p>
       </section>
+      <VisitStatsChoice />
     </div>
   );
 }

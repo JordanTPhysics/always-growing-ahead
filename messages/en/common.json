@@ -115,5 +115,16 @@
     "supermarket": "Supermarket",
     "carWash": "Car wash",
     "tyreShop": "Tyre shop"
+  },
+  "visitStats": {
+    "notice": "We count visits on this site so we can see which pages are used. A visit is this browser session. We do not recognise you if you come back later.",
+    "turnOff": "Turn off",
+    "turnOn": "Turn on",
+    "dismiss": "Dismiss",
+    "saveFailed": "That choice could not be saved. Try again.",
+    "privacyTitle": "Visit statistics",
+    "privacyBody": "We count visits so we can see which pages are used, how often a visit stays on one page, and how many visits include a new account. English, Arabic, and Kurdish pages are counted separately. A visit is this browser session. We do not try to recognise you on a later visit. If you have an account but do not log in during the visit, it is counted with guests. We store the pages you open, in order, under broad names (for example a job page, not which job). We also count a few buttons, such as search, sign-up, and pricing. We do not store your name, email, the words you type, or your IP address. The visit record is removed after the visit has been idle. Daily totals are kept for 18 months on our own server. You can turn this off at any time, free of charge. That stops new counts and deletes the current visit record. You can turn it back on here. If you clear cookies, this choice is forgotten and the short notice is shown again.",
+    "on": "Visit statistics are on for this browser.",
+    "off": "Visit statistics are off for this browser."
   }
 }

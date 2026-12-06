@@ -15,7 +15,10 @@ import { AuthSessionProvider } from "@/components/auth/session-provider";
 import { NativeBootstrap } from "@/components/native/native-bootstrap";
 import { BrowserPushSync } from "@/components/notifications/browser-push";
 import { LiveChatWidget } from "@/components/chat/live-chat-widget";
+import { cookies } from "next/headers";
 import { auth } from "@/auth";
+import { VisitStats } from "@/components/analytics/visit-stats";
+import { CHOICE_COOKIE } from "@/lib/analytics/journey/constants";
 import { themeInitScript } from "@/lib/theme";
 import "../globals.css";
 
@@ -60,6 +63,8 @@ export default async function LocaleLayout({
   const messages = await getMessages();
   const session = await auth();
   const meta = locales[locale];
+  const choice = (await cookies()).get(CHOICE_COOKIE)?.value;
+  const initialChoice = choice === "off" || choice === "shown" ? choice : null;
 
   return (
     <html
@@ -88,6 +93,7 @@ gtag('config', 'G-3Z3502RET0');`,
         <IconGradients />
         <NextIntlClientProvider messages={messages}>
           <AuthSessionProvider>
+            <VisitStats initialChoice={initialChoice}>
             <NativeBootstrap />
             <BrowserPushSync />
             <HashScroll />
@@ -125,6 +131,7 @@ gtag('config', 'G-3Z3502RET0');`,
                 Privacy
               </HashLink>
             </footer>
+            </VisitStats>
           </AuthSessionProvider>
         </NextIntlClientProvider>
       </body>

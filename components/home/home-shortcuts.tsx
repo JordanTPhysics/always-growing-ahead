@@ -5,10 +5,10 @@ import { Link } from "@/lib/i18n/navigation";
 import { Button } from "@/components/ui/button";
 
 const shortcuts = [
-  { href: "/jobs", label: "findWork", variant: "default" },
-  { href: "/workers", label: "hire", variant: "secondary" },
-  { href: "/education", label: "education", variant: "accent" },
-  { href: "/marketplace", label: "marketplace", variant: "indigo" },
+  { href: "/jobs", label: "findWork", variant: "default", analytics: "home_find_work" },
+  { href: "/workers", label: "hire", variant: "secondary", analytics: "home_hire" },
+  { href: "/education", label: "education", variant: "accent", analytics: "home_education" },
+  { href: "/marketplace", label: "marketplace", variant: "indigo", analytics: "home_marketplace" },
 ] as const;
 
 export function HomeShortcuts() {
@@ -27,7 +27,7 @@ export function HomeShortcuts() {
           size="sm"
           className="h-auto w-full min-w-0 whitespace-normal px-2 py-1.5 text-center text-xs leading-snug sm:text-sm"
         >
-          <Link href={item.href}>
+          <Link href={item.href} data-analytics={item.analytics}>
             <span className="min-w-0 text-balance">{t(`shortcuts.${item.label}`)}</span>
           </Link>
         </Button>

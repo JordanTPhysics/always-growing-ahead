@@ -1,5 +1,8 @@
 import mysql from "mysql2/promise";
-import { isRemoteDatabaseConfigured } from "@/lib/db/config";
+import {
+  databaseConnectionSettings,
+  isRemoteDatabaseConfigured,
+} from "@/lib/db/config";
 import {
   databaseNameCandidates,
   isDatabaseNameError,
@@ -20,11 +23,12 @@ const globalForDb = globalThis as unknown as {
 };
 
 function connectionOptions(database?: string): mysql.PoolOptions {
+  const settings = databaseConnectionSettings();
   return {
-    host: process.env.DB_HOST,
-    port: Number(process.env.DB_PORT ?? 3306),
-    user: process.env.DB_USER ?? "root",
-    password: process.env.DB_PASSWORD ?? "",
+    host: settings.host,
+    port: settings.port,
+    user: settings.user,
+    password: settings.password,
     ...(database ? { database } : {}),
     waitForConnections: true,
     connectionLimit: 10,
@@ -48,7 +52,7 @@ async function openPool(database: string): Promise<mysql.Pool> {
 async function createPool(): Promise<mysql.Pool> {
   if (!isRemoteDatabaseConfigured()) {
     throw new Error(
-      "MySQL is not available. Set a remote DB_HOST, or leave mock data enabled."
+      "MySQL is not available. Set DB_LOCAL=1 for this machine, set a remote DB_HOST, or leave mock data enabled."
     );
   }
 

@@ -130,7 +130,7 @@ export default function SignInPage() {
           {resendMessage ? (
             <p className="text-sm text-muted">{resendMessage}</p>
           ) : null}
-          <Button type="submit" className="w-full" disabled={pending}>
+          <Button type="submit" data-analytics="sign_in_submit" className="w-full" disabled={pending}>
             {pending ? tCommon("status.loading") : t("submitSignIn")}
           </Button>
           <button
@@ -158,6 +158,7 @@ export default function SignInPage() {
           <Button
             type="button"
             variant="secondary"
+            data-analytics="sign_in_google"
             className="w-full"
             onClick={() =>
               signIn("google", {

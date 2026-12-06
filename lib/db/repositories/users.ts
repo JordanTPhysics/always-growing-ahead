@@ -182,6 +182,15 @@ export async function updateUserPassword(
   ]);
 }
 
+/** Count of accounts created in [start, end). No profile fields are returned. */
+export async function countUsersCreatedBetween(start: Date, end: Date): Promise<number> {
+  const [rows] = await pool.execute<RowDataPacket[]>(
+    "SELECT COUNT(*) AS n FROM users WHERE created_at >= ? AND created_at < ?",
+    [start, end]
+  );
+  return Number(rows[0]?.n ?? 0);
+}
+
 export async function updatePreferredLocale(
   userId: number,
   locale: string

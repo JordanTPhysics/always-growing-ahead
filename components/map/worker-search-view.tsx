@@ -248,6 +248,7 @@ export function WorkerSearchView({
         <Button
           type="button"
           variant="secondary"
+          data-analytics="near_me_workers"
           onClick={() => {
             void (async () => {
               const pos = await getCurrentPosition();

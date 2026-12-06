@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import dotenv from "dotenv";
 import mysql, { type RowDataPacket } from "mysql2/promise";
+import { databaseConnectionSettings } from "./config";
 import {
   databaseNameCandidates,
   isDatabaseNameError,
@@ -58,10 +59,11 @@ async function recordHandAppliedMigrations(
 }
 
 async function main() {
-  const host = process.env.DB_HOST ?? "127.0.0.1";
-  const port = Number(process.env.DB_PORT ?? 3306);
-  const user = process.env.DB_USER ?? "root";
-  const password = process.env.DB_PASSWORD ?? "";
+  const settings = databaseConnectionSettings();
+  const host = settings.host || "127.0.0.1";
+  const port = settings.port;
+  const user = settings.user;
+  const password = settings.password;
   const requested = requestedDatabaseName();
   const names = databaseNameCandidates(requested);
   const connection = {

@@ -96,6 +96,23 @@ function emailInitials(email: string) {
   return email.trim().slice(0, 2).toUpperCase() || "?";
 }
 
+function navAnalytics(href: string): string | undefined {
+  switch (href) {
+    case "/jobs":
+      return "nav_find_work";
+    case "/workers":
+      return "nav_hire";
+    case "/education":
+      return "nav_education";
+    case "/marketplace":
+      return "nav_marketplace";
+    case "/pricing":
+      return "nav_pricing";
+    default:
+      return undefined;
+  }
+}
+
 function filterNavItems(items: NavItem[], user: Props["user"]) {
   return items.filter((item) => {
     if (item.signedInOnly) return Boolean(user);
@@ -315,11 +332,13 @@ function NavDropdown({
           />
           {group.items.map((item, index) => {
             const active = pathMatches(pathname, item.href, hash);
+            const analytics = navAnalytics(item.href);
             return (
               <HashLink
                 key={item.href}
                 href={item.href}
                 role="menuitem"
+                {...(analytics ? { "data-analytics": analytics } : {})}
                 className={`${menuItemClassName} ${
                   active ? "bg-background hover:bg-background text-white font-medium" : ""
                 } ${open ? "translate-x-0 opacity-100" : "translate-x-1 opacity-0"}`}
@@ -458,11 +477,13 @@ function MobileMenuPanel({
                   <div className="min-h-0 overflow-hidden bg-background-soft/50">
                     {group.items.map((item, index) => {
                       const active = pathMatches(pathname, item.href, hash);
+                      const analytics = navAnalytics(item.href);
                       return (
                         <HashLink
                           key={item.href}
                           href={item.href}
                           role="menuitem"
+                          {...(analytics ? { "data-analytics": analytics } : {})}
                           tabIndex={groupOpen ? 0 : -1}
                           className={`${menuItemClassName} pl-6 ${
                             active ? "font-medium" : ""
