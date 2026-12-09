@@ -3,8 +3,8 @@
 #   cd infra
 #   cp .env.example .env   # then edit passwords
 #   docker compose up -d
-#   docker compose --profile tools run --rm migrate
-#   docker compose --profile tools run --rm migrate-test
+#   docker compose --profile tools run --rm --build migrate
+#   docker compose --profile tools run --rm --build migrate-test
 
 name: aga
 

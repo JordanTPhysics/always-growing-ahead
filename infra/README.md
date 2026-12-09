@@ -65,9 +65,9 @@ nano .env
 nano ../.env
 docker compose up -d mysql minio
 docker compose run --rm --no-deps minio-init
-docker compose --profile tools run --rm migrate
+docker compose --profile tools run --rm --build migrate
 docker compose --profile tools run --rm ensure-test-db
-docker compose --profile tools run --rm migrate-test
+docker compose --profile tools run --rm --build migrate-test
 docker compose up -d --build embed app caddy
 ```
 

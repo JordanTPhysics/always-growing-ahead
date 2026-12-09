@@ -165,9 +165,11 @@ start_stack() {
   compose run --rm --no-deps minio-init
 
   log "Applying database schema"
-  compose --profile tools run --rm migrate
+  # --build: migrate copies lib/db into its image. Without a rebuild,
+  # a later install reuses the old image and skips new .sql files.
+  compose --profile tools run --rm --build migrate
   compose --profile tools run --rm ensure-test-db
-  compose --profile tools run --rm migrate-test
+  compose --profile tools run --rm --build migrate-test
 
   log "Building and starting the app"
   compose up -d --build embed app caddy trial-billing

@@ -98,10 +98,11 @@ git pull --ff-only origin main
 cd /opt/aga/infra
 
 # Apply new SQL in lib/db/migrations to the live AGA database. Use after a pull that added a migration.
-docker compose --profile tools run --rm migrate
+# --build is required: the SQL files are copied into the migrate image, so a cached image skips new files.
+docker compose --profile tools run --rm --build migrate
 
 # Same for AGA_test. Use if you keep a staging schema on this box.
-docker compose --profile tools run --rm migrate-test
+docker compose --profile tools run --rm --build migrate-test
 
 # Rebuild the Next.js image from the new code and replace the running app. Use after any app/source change.
 docker compose up -d --build app
