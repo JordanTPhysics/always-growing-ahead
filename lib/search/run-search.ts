@@ -308,7 +308,7 @@ export async function runSiteSearch(query: string): Promise<SiteSearchResults> {
         rankTitle(a.title ?? "", query) - rankTitle(b.title ?? "", query) ||
         b.matchScore - a.matchScore
     )
-    .slice(0, 12)
+    .slice(0, 24)
     .map((profile) =>
       profileHit(
         profile,

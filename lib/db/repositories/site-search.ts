@@ -13,7 +13,7 @@ import { findSemanticMatches, SEMANTIC_MATCH_RANK } from "@/lib/search/semantic"
 import type { EducationMediaType, JobType } from "@/lib/db/types";
 import type { RowDataPacket } from "mysql2";
 
-const SEARCH_LIMIT = 12;
+const SEARCH_LIMIT = 24;
 
 export type SiteJobHit = {
   id: number;
